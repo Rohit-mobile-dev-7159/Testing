@@ -1,3 +1,3 @@
 const MainBase = 'http://localhost:3000/';
-const Variables = { MainBase };
+const Variables = {MainBase};
 export default Variables;

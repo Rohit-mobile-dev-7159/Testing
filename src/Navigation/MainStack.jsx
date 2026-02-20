@@ -1,4 +1,4 @@
-import { createStackNavigator } from '@react-navigation/stack';
+import {createStackNavigator} from '@react-navigation/stack';
 import * as React from 'react';
 
 import colors from '../Constant/Color';
@@ -7,7 +7,7 @@ import Screens from '../Screens';
 
 export default function MainStack() {
   const Stack = createStackNavigator();
-  const option = { headerShown: false };
+  const option = {headerShown: false};
   //  const fadeTransition = {
   //   gestureDirection: 'horizontal',
   //   transitionSpec: {
@@ -25,7 +25,7 @@ export default function MainStack() {
     <Stack.Navigator
       testID="MainStackNavigator"
       screenOptions={{
-        cardStyle: { backgroundColor: colors.white },
+        cardStyle: {backgroundColor: colors.white},
         // ...fadeTransition
       }}
     >
@@ -34,6 +34,7 @@ export default function MainStack() {
         component={Screens.Splash}
         options={option}
       />
+
       <Stack.Screen
         name={NavigationString.Login}
         component={Screens.Login}

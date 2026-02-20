@@ -1,14 +1,13 @@
+
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
 
-//  Mock Reanimated (required)
+jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter');
 jest.mock('react-native-reanimated', () => {
   const Reanimated = require('react-native-reanimated/mock');
-  // Silence useNativeDriver warning
-  Reanimated.default.call = () => {};
+  Reanimated.default.call = () => { };
   return Reanimated;
 });
-
 //  Silence Animated warnings (modern-safe)
 jest.mock('react-native/Libraries/Animated/Animated', () => {
   const ActualAnimated = jest.requireActual(
@@ -40,5 +39,39 @@ jest.mock('@react-navigation/native', () => {
       reset: jest.fn(),
       setOptions: jest.fn(),
     }),
+    useRoute: () => ({
+      params: {},
+    }),
+    useFocusEffect: () => ({})
   };
 });
+
+
+jest.mock('react-redux', () => ({
+  useDispatch: () => jest.fn(),
+  useSelector: jest.fn(fn => fn({})),
+  Provider: ({ children }: any) => children,
+}));
+
+jest.mock('redux-persist', () => {
+  const actual = jest.requireActual('redux-persist');
+
+  return {
+    ...actual,
+    persistStore: jest.fn(() => ({
+      purge: jest.fn(),
+      flush: jest.fn(),
+      pause: jest.fn(),
+      persist: jest.fn(),
+    })),
+  };
+});
+
+jest.mock(
+  '@react-native-async-storage/async-storage',
+  () => require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+);
+
+jest.mock('react-native-haptic-feedback', () => ({
+  trigger: jest.fn(),
+}));

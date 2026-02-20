@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 
 const Home = () => {
   return (
-    <View style={styles.container}>
+    <View testID='Home' style={styles.container}>
       <Text style={styles.text}>Home</Text>
     </View>
   );
@@ -17,5 +17,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  text: { fontSize: 24, fontWeight: 'bold' },
+  text: {fontSize: 24, fontWeight: 'bold'},
 });

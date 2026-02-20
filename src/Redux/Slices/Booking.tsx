@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 
 export interface BookingItem {
   id: string;
@@ -14,7 +14,7 @@ export const bookingSlice = createSlice({
   initialState,
   reducers: {
     addBooking: (state, action: PayloadAction<BookingItem>) => {
-      const index = state.findIndex((item) => item.id === action.payload.id);
+      const index = state.findIndex(item => item.id === action.payload.id);
 
       if (index !== -1) {
         state.splice(index, 1);
@@ -25,9 +25,9 @@ export const bookingSlice = createSlice({
 
     updateBooking: (
       state,
-      action: PayloadAction<{ id: string; data: Partial<BookingItem> }>,
+      action: PayloadAction<{id: string; data: Partial<BookingItem>}>,
     ) => {
-      const index = state.findIndex((item) => item.id === action.payload.id);
+      const index = state.findIndex(item => item.id === action.payload.id);
       if (index !== -1) {
         state[index] = {
           ...state[index],
@@ -37,13 +37,13 @@ export const bookingSlice = createSlice({
     },
 
     removeBooking: (state, action: PayloadAction<string>) => {
-      return state.filter((item) => item.id !== action.payload);
+      return state.filter(item => item.id !== action.payload);
     },
     clearBookings: () => [],
   },
 });
 
-export const { addBooking, updateBooking, removeBooking, clearBookings } =
+export const {addBooking, updateBooking, removeBooking, clearBookings} =
   bookingSlice.actions;
 
 export default bookingSlice.reducer;

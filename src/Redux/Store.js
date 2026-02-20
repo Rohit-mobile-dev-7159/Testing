@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { configureStore } from '@reduxjs/toolkit';
-import { combineReducers } from 'redux';
-import { persistStore, persistReducer } from 'redux-persist';
+import {configureStore} from '@reduxjs/toolkit';
+import {combineReducers} from 'redux';
+import {persistStore, persistReducer} from 'redux-persist';
 
-import { bookingSlice } from './Slices/Booking';
-import { tokenSlice } from './Slices/Token';
+import {bookingSlice} from './Slices/Booking';
+import {tokenSlice} from './Slices/Token';
 
 const rootReducer = combineReducers({
   token: tokenSlice.reducer,
@@ -18,7 +18,7 @@ const persistConfig = {
 const persistReducers = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
   reducer: persistReducers,
-  middleware: (getDefaultMiddleware) =>
+  middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: false,
     }),

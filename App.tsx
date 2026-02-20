@@ -9,10 +9,12 @@ import { PersistGate } from 'redux-persist/integration/react';
 import colors from './src/Constant/Color';
 import Routes from './src/Navigation/Routes.jsx';
 import { persistor, store } from './src/Redux/Store.js';
+import Config from "react-native-config";
 
 LogBox.ignoreAllLogs(true);
 
 const App = () => {
+  // console.log("API URL:", Config.API_URL);
   return (
     <NavigationContainer>
       <GestureHandlerRootView style={{ flex: 1 }}>

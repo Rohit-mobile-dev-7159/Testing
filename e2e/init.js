@@ -6,5 +6,5 @@ beforeAll(async () => {
 }, 300000);
 
 afterAll(async () => {
-  await detox.cleanup();
+  // await detox.cleanup();
 });
